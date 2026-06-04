@@ -1,0 +1,243 @@
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131a;
+      --border: #1e1e2e;
+      --accent: #e8b04b;
+      --accent2: #c46a2a;
+      --text: #f0ede8;
+      --muted: #6b6880;
+      --red: #e85454;
+    }
+ 
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+ 
+    .wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+ 
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+ 
+    header h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+ 
+    header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+ 
+    .js-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+ 
+    .search-row {
+      display: flex;
+      gap: 0.75rem;
+    }
+ 
+    .js-input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.9rem 1.2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+ 
+    .js-input:focus {
+      border-color: var(--accent);
+    }
+ 
+    .js-input::placeholder { color: var(--muted); }
+ 
+    .btn-search {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0a0a0f;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+ 
+    .btn-search:hover { opacity: 0.9; }
+    .btn-search:active { transform: scale(0.97); }
+ 
+    .js-select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      border-radius: 6px;
+      outline: none;
+      cursor: pointer;
+      display: none;
+    }
+ 
+    .js-select:focus { border-color: var(--accent); }
+ 
+    /* Movie Card */
+    .list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+ 
+    .movie-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      gap: 1.25rem;
+      padding: 1rem;
+      animation: fadeUp 0.3s ease both;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+ 
+    .movie-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+ 
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    .movie-poster {
+      width: 80px;
+      min-width: 80px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: var(--border);
+    }
+ 
+    .no-poster {
+      width: 80px;
+      min-width: 80px;
+      height: 112px;
+      background: var(--border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--muted);
+    }
+ 
+    .movie-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+ 
+    .movie-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+ 
+    .movie-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+ 
+    .movie-plot {
+      font-size: 0.88rem;
+      color: #b0adc0;
+      line-height: 1.55;
+      margin-top: 0.3rem;
+    }
+ 
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+ 
+    .badge {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+    }
+ 
+    .badge-rating {
+      background: rgba(232,176,75,0.15);
+      color: var(--accent);
+      border: 1px solid rgba(232,176,75,0.3);
+    }
+ 
+    .badge-genre {
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+ 
+    /* States */
+    .state-msg {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+ 
+    .state-msg .icon { font-size: 2.5rem; display: block; margin-bottom: 0.75rem; }
+ 
+    .spinner {
+      width: 32px; height: 32px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 3rem auto;
+    }
+ 
+    @keyframes spin { to { transform: rotate(360deg); } }
